@@ -12,6 +12,20 @@
 
 The library provides Pixi’VN-friendly abstractions for using Live2D models inside visual novels, making it easier to load, manage, and display Live2D content within the Pixi’VN ecosystem.
 
+## Installation
+
+In a Pixi’VN template created with `create-pixi-vn`, add the package and its setup with:
+
+```npm
+npm create pixi-vn@latest add live2d
+```
+
+To install it manually in an existing JavaScript project:
+
+```npm
+npm install @drincs/pixi-vn-live2d
+```
+
 ## Example
 
 ```ts

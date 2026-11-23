@@ -16,6 +16,8 @@ Use the base Pixi'VN skills when the task concerns general canvas, assets or sav
 
 ## Install and initialize
 
+In a project created with `create-pixi-vn`, use `npm create pixi-vn@latest add live2d` (adds the dependency and registers the plugin). Otherwise install manually:
+
 ```sh
 npm install @drincs/pixi-vn-live2d untitled-pixi-live2d-engine
 ```
