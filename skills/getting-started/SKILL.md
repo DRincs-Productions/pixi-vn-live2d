@@ -1,7 +1,7 @@
 ---
 
 name: pixi-vn-live2d
-description: Install and use @drincs/pixi-vn-live2d in Pixi'VN projects. Covers Cubism runtime setup, registering the render pipe, loading model sources, Live2D readiness, positioning, expressions, motions and saved state. For Live2D commands in .ink files, also read pixi-vn-live2d-ink.
+description: Install and use @drincs/pixi-vn-live2d in Pixi'VN projects. Covers Cubism runtime setup, registering the render pipe, loading model sources, Live2D readiness, positioning, expressions, motions and saved state. For Live2D commands in .ink files, also read pixi-vn-live2d-ink. Installation, Cubism runtimes and Live2DPlugin registration are in its setup.md file; check your work with the core Vite endpoints and the window.pixiVN testing bridge.
 ---
 
 # Pixi'VN Live2D
@@ -14,37 +14,15 @@ Pixi'VN positioning or memory integration.
 For Ink commands, read [pixi-vn-live2d-ink](../ink/SKILL.md).
 Use the base Pixi'VN skills when the task concerns general canvas, assets or saves.
 
-## Install and initialize
+## Setup
 
-In a project created with `create-pixi-vn`, use `npm create pixi-vn@latest add live2d` (adds the dependency and registers the plugin). Otherwise install manually:
+Most projects are created with `npm create pixi-vn@latest`; `npm create pixi-vn@latest add live2d`
+adds this package already wired up (runtime scripts, plugin registration), and the project's own
+`AGENTS.md`/README describes its folders — read that first. Installation, the Cubism runtime scripts,
+the **required side-effect import** and the `Live2DPlugin` registration are in **`setup.md`** (in this
+skill folder): read it to add the package by hand or when models don't render or saves fail to load.
 
-```sh
-npm install @drincs/pixi-vn-live2d untitled-pixi-live2d-engine
-```
 
-The package requires `@drincs/pixi-vn` >= 1.5.13 and an engine version compatible
-with its `^1.3.5` peer range. Ink and Zod are optional for TypeScript-only usage.
-
-Load the external Cubism runtime before the application module imports the engine:
-Cubism 2 models need the legacy `live2d.min.js`, while modern models need
-`live2dcubismcore.min.js`. Use the runtime matching the model's export and follow
-its distribution/license requirements. The repository's `playground/index.html`
-shows both script tags; an app only needs the runtimes for its models.
-
-Import the wrapper during startup so its `RegisteredCanvasComponents` registration
-exists before restoring saves. Register `Live2DPlugin` before creating the Pixi
-renderer, using the same PixiJS instance as Pixi'VN:
-
-```ts
-// main.ts, after the required runtime scripts have loaded
-import "@drincs/pixi-vn-live2d";
-import { Game } from "@drincs/pixi-vn";
-import { extensions } from "@drincs/pixi-vn/pixi.js";
-import { Live2DPlugin } from "@drincs/pixi-vn-live2d/core";
-
-extensions.add(Live2DPlugin);
-await Game.init(document.body, { width: 1920, height: 1080 });
-```
 
 ## Sources and readiness
 
@@ -134,6 +112,20 @@ The wrapper supports Pixi'VN listener handling through `on(...)`: the component
 instance is appended to handler arguments, and an explicit listener context is
 preserved. For model hit areas, use the engine's `hit` event and configured hit
 testing; for Pixi pointer events, configure `eventMode` as appropriate.
+
+## Check your work
+
+The package has no Vite endpoints or testing bridge of its own; use the core ones (see the core
+`pixi-vn` skill):
+
+- **Asset aliases:** `GET /__pixi-vn/assets/manifest` on the running dev server (or the generated
+  `assetAliasIds` in the core keys file) lists the model aliases you can use as a `Live2D` source.
+  With ink, `GET /__pixi-vn-ink/hashtag-commands` lists the registered Live2D commands.
+- **Running game:** `window.pixiVN` (the core `Game.testing` bridge) drives the story to the step that
+  shows the model; `(await window.pixiVN.Game.exportGameState()).canvasData.elements[alias]` shows its saved
+  memory (source, position, expression, motion) — the state that will be restored from a save.
+- **What it looks like:** take a screenshot (e.g. Chrome DevTools MCP `take_screenshot`) and check the
+  console and network requests for a missing Cubism runtime global or model files.
 
 ## Saved state and verification
 
