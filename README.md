@@ -49,14 +49,6 @@ live2d.motion("Idle");
 canvas.add("live2d", live2d);
 ```
 
-## Build
-
-To build the library, run the following command:
-
-```bash
-bun run build
-```
-
 ## Agent Skills
 
 Pixi’VN Live2D includes [Agent Skills](https://www.skills.sh/) for AI coding assistants,
