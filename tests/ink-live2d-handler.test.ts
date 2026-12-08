@@ -1,7 +1,7 @@
 import { createLive2DHandler, parseShowLive2DTail } from "@/ink";
 import { logger } from "@/utils/log-utility";
 import { canvas } from "@drincs/pixi-vn";
-import { moveOut, pushOut, removeWithDissolve, removeWithFade, zoomOut } from "@drincs/pixi-vn/canvas";
+import { transitions } from "@drincs/pixi-vn/canvas";
 import { HashtagCommands } from "@drincs/pixi-vn-ink";
 import { executeEntranceTransition } from "@drincs/pixi-vn-json/actions";
 import type { PixiVNJsonLabelStep } from "@drincs/pixi-vn-json/schema";
@@ -24,11 +24,13 @@ vi.mock("@drincs/pixi-vn-json/actions", async (importOriginal) => {
 });
 
 vi.mock("@drincs/pixi-vn/canvas", () => ({
-    removeWithDissolve: vi.fn(() => ["ticker-dissolve"]),
-    removeWithFade: vi.fn(() => ["ticker-fade"]),
-    moveOut: vi.fn(() => ["ticker-moveout"]),
-    zoomOut: vi.fn(() => ["ticker-zoomout"]),
-    pushOut: vi.fn(() => ["ticker-pushout"]),
+    transitions: {
+        removeWithDissolve: vi.fn(() => ["ticker-dissolve"]),
+        removeWithFade: vi.fn(() => ["ticker-fade"]),
+        moveOut: vi.fn(() => ["ticker-moveout"]),
+        zoomOut: vi.fn(() => ["ticker-zoomout"]),
+        pushOut: vi.fn(() => ["ticker-pushout"]),
+    },
 }));
 
 const step = {} as unknown as PixiVNJsonLabelStep;
@@ -273,7 +275,7 @@ describe("createLive2DHandler: 'Remove live2d'", () => {
             await HashtagCommands.run("remove live2d hero", step, {} as never);
 
             expect(canvas.remove).toHaveBeenCalledWith("hero");
-            expect(removeWithDissolve).not.toHaveBeenCalled();
+            expect(transitions.removeWithDissolve).not.toHaveBeenCalled();
         });
 
         test("with 'dissolve': removeWithDissolve runs instead of canvas.remove", async () => {
@@ -283,14 +285,14 @@ describe("createLive2DHandler: 'Remove live2d'", () => {
                 {} as never,
             );
 
-            expect(removeWithDissolve).toHaveBeenCalledWith("hero", { duration: 1 });
+            expect(transitions.removeWithDissolve).toHaveBeenCalledWith("hero", { duration: 1 });
             expect(canvas.remove).not.toHaveBeenCalled();
         });
 
         test.each([
-            ["moveout", () => moveOut],
-            ["zoomout", () => zoomOut],
-            ["pushout", () => pushOut],
+            ["moveout", () => transitions.moveOut],
+            ["zoomout", () => transitions.zoomOut],
+            ["pushout", () => transitions.pushOut],
         ] as const)("with '%s': the matching exit transition runs", async (type, getFn) => {
             await HashtagCommands.run(
                 `remove live2d hero with ${type} duration 1`,
@@ -310,8 +312,8 @@ describe("createLive2DHandler: 'Remove live2d'", () => {
             );
 
             expect(canvas.remove).toHaveBeenCalledWith("hero");
-            expect(removeWithDissolve).not.toHaveBeenCalled();
-            expect(moveOut).not.toHaveBeenCalled();
+            expect(transitions.removeWithDissolve).not.toHaveBeenCalled();
+            expect(transitions.moveOut).not.toHaveBeenCalled();
         });
 
         test("alias not found: logs an error and never calls canvas.remove", async () => {
