@@ -101,6 +101,20 @@ if (avatar) {
 }
 ```
 
+Use Pixi'VN 1.10 or later to combine a native model motion with a saved Anime.js
+canvas sequence. For example, after adding the avatar to the canvas:
+
+```ts
+canvas.animate(
+    avatar,
+    { x: [canvas.width * 0.3, canvas.width * 0.7, canvas.width * 0.3] },
+    { duration: 4, ease: "linear", loop: true },
+);
+```
+
+Canvas sequence durations are in seconds. The Cubism motion started by
+`avatar.motion("Idle", 0)` continues to run while the canvas moves the model.
+
 Names and case come from the model's settings. Omitting the motion index chooses
 a random motion in the group. The inherited `motion` signature accepts priority
 and options such as `sound`, `volume`, `expression` and `resetExpression`.

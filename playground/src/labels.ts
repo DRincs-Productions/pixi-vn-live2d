@@ -99,7 +99,7 @@ export const motionLabel = newLabel("motion", [
     async () => {
         const live2d = new Live2D({
             source: "haru",
-            align: { x: 0.5, y: 1 },
+            align: { x: 0.3, y: 1 },
             scale: 0.3,
         });
         await live2d.ready;
@@ -108,10 +108,12 @@ export const motionLabel = newLabel("motion", [
         canvas.animate(
             live2d,
             [
-                [{ x: canvas.width * 0.7 }, { duration: 2, ease: "linear" }],
-                [{ x: canvas.width * 0.3 }, { duration: 2, ease: "linear" }],
+                [
+                    { x: [canvas.width * 0.3, canvas.width * 0.7, canvas.width * 0.3] },
+                    { duration: 4, ease: "linear" },
+                ],
             ],
-            { repeat: Infinity },
+            { loop: true },
         );
     },
     ()=>{}
