@@ -54,7 +54,7 @@ canvas.add("live2d", live2d);
 To build the library, run the following command:
 
 ```bash
-npm run build
+bun run build
 ```
 
 ## Agent Skills

@@ -22,11 +22,11 @@
     "check": "biome check",
     "format": "biome format --write",
     "test": "vitest",
-    "test:cdn": "npm run build && node scripts/test-pencode-local.mjs",
+    "test:cdn": "bun run build && node scripts/test-pencode-local.mjs",
     "docs": "typedoc",
-    "playground:install": "npm ci -w playground",
-    "playground:dev": "npm run build && npm run dev -w playground",
-    "playground:preview": "npm run build && npm run build -w playground && npm run preview -w playground",
+    "playground:install": "bun install",
+    "playground:dev": "bun run build && bun run --cwd playground dev",
+    "playground:preview": "bun run build && bun run --cwd playground build && bun run --cwd playground preview",
     "skills:validate": "node scripts/validate-skills.mjs",
     "generate-live2d-options-schema": "node scripts/generate-live2d-options-schema.mjs && biome format --write src/ink/live2d-options-schema.generated.ts"
   },
@@ -62,9 +62,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.14",
-    "@drincs/pixi-vn-ink": "^1.1.8",
-    "@drincs/pixi-vn-json": "^1.13.17",
+    "@drincs/pixi-vn": "^1.10.0",
+    "@drincs/pixi-vn-ink": "^1.5.0",
+    "@drincs/pixi-vn-json": "^1.17.0",
     "jsdom": "^27.4.0",
+    "pixi.js": "^8.19.0",
     "ts-node": "^10.9.2",
     "tsup": "^9.0.0",
     "typedoc": "^0.28.20",
@@ -75,8 +77,8 @@
     "vitest": "^4.1.5"
   },
   "peerDependencies": {
-    "@drincs/pixi-vn": ">=1.5.13",
-    "@drincs/pixi-vn-ink": ">=1.1.6",
+    "@drincs/pixi-vn": ">=1.9.4",
+    "@drincs/pixi-vn-ink": ">=1.5.0",
     "untitled-pixi-live2d-engine": "^1.3.5",
     "zod": ">=4.4.0"
   },

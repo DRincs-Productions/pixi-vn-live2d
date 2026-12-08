@@ -11,7 +11,7 @@
  * so every inherited property (`checkMocConsistency`, the `ContainerOptions` fields, ...) comes
  * through, without needing the AST-only "local" path to understand the `extends` clause itself.
  *
- * Run via `npm run generate-live2d-options-schema`; re-run whenever `Live2DOptions` (or the
+ * Run via `bun run generate-live2d-options-schema`; re-run whenever `Live2DOptions` (or the
  * `@drincs/pixi-vn`/`untitled-pixi-live2d-engine` types it derives from) changes.
  *
  * `source` is dropped from the generated schema: neither `# show live2d` command (see

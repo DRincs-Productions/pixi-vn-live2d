@@ -120,7 +120,7 @@ alias/source have been resolved; it returns `propsList`, `transitionType` and
 Commands register validation and key schemas with `HashtagCommands`. Construction
 keys come from `src/ink/live2d-options-schema.generated.ts`; edit keys use the
 container schema. If option types change while developing the extension,
-regenerate the construction schema with `npm run generate-live2d-options-schema`.
+regenerate the construction schema with `bun run generate-live2d-options-schema`.
 
 Unknown commands usually indicate missing handler registration. Missing canvas
 aliases are logged and treated as handled commands; they do not create a model.
